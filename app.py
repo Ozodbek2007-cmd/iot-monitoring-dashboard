@@ -69,6 +69,8 @@ def index():
                     fetch('/api/sensors')
                         .then(response => response.json())
                         .then(data => {
+                            document.getElementById('mqtt-status').textContent = String(data.connected);
+                            document.getElementById('mqtt-status').textContent = String(data.connected);
                             document.getElementById('thermo').innerHTML = JSON.stringify(data.sensors.thermo.data, null, 2);
                             document.getElementById('distance').innerHTML = JSON.stringify(data.sensors.distance.data, null, 2);
                             document.getElementById('knob').innerHTML = JSON.stringify(data.sensors.knob.data, null, 2);
@@ -81,7 +83,7 @@ def index():
         <body>
             <h1>Home</h1>
             <h2>MQTT Status</h2>
-            <p>Connected: {{ state.connected }}</p>
+            <p>Connected: <span id="mqtt-status">{{ state.connected }}</span></p>
             <h2>Thermo</h2>
             <pre id="thermo"></pre>
             <h2>Distance</h2>
