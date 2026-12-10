@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/adry53/iot-monitoring-dashboard.git'
+                git branch: 'main', url: 'https://github.com/Ozodbek2007-cmd/iot-monitoring-dashboard.git'
             }
         }
         stage('Install Dependencies') {
